@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管壳式换热器数值模拟分析 - 概述</title>
+  <style>
+    :root {
+      --primary: #1E40AF;
+      --primary-light: #3B82F6;
+      --bg: #F8FAFC;
+      --text: #1F2937;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Microsoft Yahei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 14px 24px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      z-index: 100;
+    }
+
+    .navbar-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 100px; /* 给固定导航留空间 */
+    }
+
+    section {
+      width: 80%;
+      margin: 0 auto;
+      margin-bottom: 30px;
+    }
+
+    .text-section h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    .text-section p {
+      font-size: 16px;
+      line-height: 1.6;
+      text-indent: 2em;
+    }
+
+    .image-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .image-card {
+      width: 100%;
+      max-width: 960px;
+      background-color: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .image-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+    }
+
+    .image-card img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fig-caption {
+      padding: 10px 14px 14px;
+      font-size: 14px;
+      color: #475569;
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* 仅缩小图1和图2所在区域的图片宽度 */
+    #structure-images .image-card {
+      max-width: 720px;
+    }
+
+    .image-grid-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: center;
+    }
+
+    .image-grid-row .image-card {
+      max-width: none;
+    }
+
+    @media (max-width: 768px) {
+      .image-grid-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .buttons-section {
+      text-align: center;
+      margin-top: 10px;
+      margin-bottom: 30px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      gap: 80px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 8px;
+      background-color: var(--primary-light);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      min-width: 160px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(30, 64, 175, 0.45);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 15px rgba(30, 64, 175, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 12px 16px;
+      }
+
+      .navbar-title {
+        font-size: 18px;
+      }
+
+      section {
+        width: 100%;
+      }
+
+      .btn-group {
+        width: 100%;
+      }
+
+      .btn {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-title">管壳式换热器数值模拟分析</div>
+  </header>
+
+  <main class="page-container">
+    <!-- 文字介绍区域 -->
+    <section class="text-section">
+      <h2>管壳式换热器概述</h2>
+      <p>
+        在全球能源结构转型与工业能效提升的宏大背景下，高效的热能管理与回收技术已成为实现节能减排目标的关键环节。无论是火力发电厂的余热利用、石油化工流程中的物料加热与冷却、中央空调系统的冷热源交换，还是船舶引擎的散热、食品饮料的杀菌与巴氏消毒，乃至新兴的氢能、碳捕捉等工艺过程，都离不开一种基础且关键的单元操作设备——换热器。它的核心使命是在不同温度的流体之间高效、可控地传递热量，其性能直接决定了整个系统的能源利用效率、运行成本及设备紧凑性。
+        在众多类型的换热器中，管壳式换热器（Shell and Tube Heat Exchanger，STHE）凭借其结构坚固、耐高压高温、适应性强、易于制造和维护，以及处理大流量、高黏度或含颗粒流体的独特优势，长期占据着工业应用的主导地位。STHE由外壳、管束、管板、挡板等部件组成，结构见图1。其基本工作原理是让温度不同的两种流体分别在管程（管内）和壳程（管外及壳体间）流动，通过管壁进行热量交换。在工业生产中，换热器是实现工艺流体的加热、冷却、冷凝、蒸发和余热回收的关键设备，其性能优劣直接关系到整个系统的能耗、设备投资和运行稳定性。
+      </p>
+    </section>
+
+    <!-- 图片展示区域 -->
+    <section class="image-section" id="structure-images">
+      <div class="image-grid">
+        <!-- 如需替换图片，请修改 src 为本地路径，例如 ./images/heat_exchanger_1.jpg -->
+        <figure class="image-card">
+          <img src="./imgs/图片1.png" alt="管壳式换热器结构示意图 1" />
+          <figcaption class="fig-caption">图1 管壳式换热器(通用图解)</figcaption>
+        </figure>
+        <figure class="image-card">
+          <img src="./imgs/图片2.png" alt="管壳式换热器结构示意图 2" />
+          <figcaption class="fig-caption">图2 管壳式换热器模型示意图</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 数值模拟分析区域 -->
+    <section class="text-section">
+      <h2>数值模拟分析</h2>
+      <p>
+        对管壳式换热器进行建模，使用 Fluent 进行数值模拟。通过查阅文献，我们最终将参数设置为：管长 400 mm、管内径 15 mm、管外径 21 mm、管间距 21 mm、壳体外径 102 mm、壳体内径 90 mm、壳程水进出口管外径 21 mm、壳程水进出口管内径 15 mm、壳程水进出口管长 20 mm、管板厚度 5 mm，换热介质为水。
+      </p>
+    </section>
+
+    <!-- 换热器尺寸示意图 -->
+    <section class="image-section" id="structure-images">
+      <div class="image-grid">
+        <figure class="image-card">
+          <img src="./imgs/尺寸图.png" alt="换热器尺寸示意图" />
+          <figcaption class="fig-caption">图3 换热器尺寸示意图</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 网格划分示意图 -->
+    <section class="image-section">
+      <div class="image-grid-row">
+        <figure class="image-card">
+          <img src="./imgs/图片4.png" alt="换热器网格划分示意图 1" />
+        </figure>
+        <figure class="image-card">
+          <img src="./imgs/图片3.png" alt="换热器网格划分示意图 2" />
+        </figure>
+      </div>
+      <div class="fig-caption">图3 换热器网格划分示意图</div>
+    </section>
+
+    <!-- 图3 下方正文说明 -->
+    <section class="text-section">
+      <p>
+        设置热流体走管程，温度为 400 K，冷流体走壳程，温度为 300 K，点击下方按钮即可查看模拟结果。
+
+
+        
+      </p>
+    </section>
+
+    <!-- 交互按钮区域 -->
+    <section class="buttons-section">
+      <div class="btn-group">
+        <a href="flow_result.html" class="btn">流场模拟结果</a>
+        <a href="temp_result.html" class="btn">温度场模拟结果</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
